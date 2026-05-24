@@ -38,7 +38,7 @@ export const projects: Project[] = [
     featured: true,
     tag: "★ FEATURED · 2025 · EN PROD",
     title: "RESAAS.FR",
-    desc: "SaaS de réservation multi-tenant pour pros de la beauté. Concurrent direct de Planity. Architecture, dev, infra, marketing — tout seul. En prod depuis janvier 2025.",
+    desc: "Plateforme de réservation pensée pour les indépendants de la beauté. Née après une discussion avec un masseur lyonnais frustré par les outils existants. Construite seul : produit, architecture multi-tenant, infra, branding, acquisition et marketing.",
     stack: [
       "NEXT.JS",
       "HONO.JS",
@@ -91,36 +91,40 @@ export const projects: Project[] = [
     story: [
       {
         heading: "Le déclic",
-        body: "Tout part d'une conversation avec une coiffeuse de Lyon. Elle payait 2% de commission sur chaque réservation à Planity, plus un abonnement mensuel. Pour un salon qui tourne à 3 000€ de CA par mois, ça commence à faire mal. Et l'outil était à peine plus évolué qu'un Google Calendar. Je me suis dit que je pouvais faire mieux.",
+        body: "RESAAS est né dans un salon de massage à Lyon. Pendant une séance, le gérant m'explique à quel point il déteste les plateformes de réservation existantes. Trop impersonnelles, trop rigides, pensées pour leurs propres marketplaces plutôt que pour les indépendants. Il me demande alors une chose simple : lui créer un site avec un système de réservation adapté à sa manière de travailler. En échange : 100€ par mois. C’est à ce moment-là que j’ai eu un déclic. Je venais de comprendre qu’on pouvait construire un produit une seule fois, le maintenir, et créer quelque chose qui génère de la valeur réelle sur internet.",
       },
       {
-        heading: "Construire seul, vraiment seul",
-        body: "J'ai commencé en octobre 2024. Pas d'associé, pas d'investisseur, pas de template. Next.js pour le front, Hono.js pour l'API (ultra léger, parfait pour un mono-repo edge-first), PostgreSQL avec Row-Level Security pour le multi-tenant. Chaque prestataire est isolé au niveau base de données — pas question de merger les données d'un salon dans celles d'un autre.",
+        heading: "Comprendre le vrai problème",
+        body: "Au départ, je pensais simplement construire un outil de réservation. Puis j’ai commencé à apprendre le marketing, les notions d’ICP, de positionnement, d’acquisition. Je me suis rendu compte que les plateformes du secteur ne comprenaient pas vraiment leurs utilisateurs. Beaucoup de petits salons et indépendants étaient devenus dépendants de marketplaces qui les poussaient à casser leurs prix au lieu de construire une vraie marque. J’ai décidé de me concentrer sur eux : les petites structures, souvent en sortie de formation, qui avaient besoin d’un outil simple, accessible et pensé pour les aider à fidéliser leurs propres clients.",
       },
       {
-        heading: "Les galères qu'on ne voit pas",
-        body: "Stripe Connect m'a pris deux semaines. Gérer les onboardings de comptes marchands, les webhooks de paiement, les remboursements partiels — la doc est bien faite mais les edge cases sont nombreux. J'ai aussi dû construire un moteur de disponibilités from scratch : créneaux récurrents, exceptions, congés, multi-prestataire dans le même salon. Un vrai casse-tête d'algo.",
+        heading: "Construire seul",
+        body: "J’ai développé RESAAS entièrement seul. Frontend, backend, architecture multi-tenant, infrastructure Docker, CI/CD, branding, acquisition, publicité. Le plus difficile a été la partie multi-tenant : peu documentée, pleine de compromis techniques, avec énormément d’essais et de remises en question. À un moment, je pensais avoir terminé la V1… jusqu’à réaliser que toute l’architecture devait être repensée pour supporter proprement plusieurs organisations.",
       },
       {
-        heading: "L'IA comme levier, pas comme gadget",
-        body: "J'ai intégré des LLMs pour deux choses concrètes : la génération de descriptions de prestations (les pros de la beauté ne passent pas leur temps à écrire du marketing) et un assistant de configuration de l'agenda. L'objectif c'est de réduire le temps d'onboarding de 30 minutes à 5. Ça marche.",
+        heading: "Le problème invisible : l’agenda",
+        body: "L’autre énorme défi a été l’agenda. Les bons calendriers de réservation sont extrêmement complexes à développer et les solutions existantes coûtaient parfois plusieurs centaines d’euros par an en licence. Grâce à l’IA, Tailwind UI et des mois d’itérations, j’ai fini par construire un système cohérent : gestion des durées, tailles dynamiques, disponibilités, exceptions, multi-prestataires. Ce n’est probablement pas la feature la plus visible du produit, mais c’est celle qui m’a demandé le plus de patience.",
       },
       {
-        heading: "En prod depuis janvier 2025",
-        body: "Premier client payant en janvier 2025. Pas un beta testeur, un vrai client qui sort sa CB. Depuis, 79 réservations traitées, ~2 000€ de CA généré côté prestataires. Le produit tourne, l'infra tient (Docker + CI/CD sur Coolify), et je continue à itérer. Prochain chantier : les rappels SMS automatiques et l'export comptable.",
+        heading: "Passer de développeur à founder",
+        body: "RESAAS m’a appris bien plus que du développement. J’ai découvert le branding, la publicité, la vision produit, la relation client et surtout la responsabilité qu’implique un produit utilisé par de vraies personnes. Aujourd’hui, des professionnels utilisent l’application quotidiennement pour gérer leurs réservations et générer du chiffre d’affaires. Ça paraît simple vu de l’extérieur, mais derrière, chaque notification d’erreur ou webhook Stripe raté peut avoir un impact réel sur leur activité.",
+      },
+      {
+        heading: "La suite",
+        body: "Mon ambition avec RESAAS n’est pas simplement de créer un autre outil de réservation. Je veux construire une plateforme qui aide réellement les indépendants de la beauté à développer leur activité, fidéliser leurs clients et créer une marque forte — sans dépendre entièrement d’une marketplace.",
       },
     ],
     problem:
-      "Les pros de la beauté manquaient d'un outil de réservation abordable, multi-tenant et avec paiement en ligne intégré.",
+      "Les indépendants de la beauté dépendaient de plateformes de réservation pensées comme des marketplaces : commissions, guerre des prix, faible personnalisation et peu d’outils pour construire une vraie relation client.",
     solution:
-      "SaaS multi-tenant construit seul : Next.js, Hono.js, PostgreSQL, Stripe Connect, Docker, CI/CD automatisé, LLMs pour les suggestions intelligentes.",
+      "Création d’une plateforme de réservation multi-tenant pensée pour les petites structures : agenda avancé, paiements Stripe Connect, onboarding simplifié, branding personnalisable et outils orientés fidélisation plutôt qu’acquisition marketplace.",
     result:
-      "En prod depuis janvier 2025 — 1 client payant, ~2 000€ de CA généré côté prestataires, 79 réservations traitées.",
+      "Produit en production utilisé par de vrais professionnels depuis 2025. Plusieurs centaines de réservations traitées, revenus générés côté clients et une montée en compétence massive sur le produit, l’infrastructure, le marketing et la vision founder.",
   },
   {
     id: "crm-abafim",
     title: "CRM ABAFIM",
-    desc: "20 ans de dette technique. Pas de Git, pas de tests, prod directe via FTP. Le genre de projet qui te fait apprécier Git à sa juste valeur.",
+    desc: "4 ans à maintenir un CRM immobilier vieux de 20 ans sans Git, sans environnement local et avec des déploiements FTP directement en production. L’expérience qui m’a appris la vraie vie du développement.",
     stack: ["PHP", "MARIADB", "PYTHON", "NODE.JS"],
     thumbnail: "/images/abafim/aby.jpg",
     media: [
@@ -132,81 +136,125 @@ export const projects: Project[] = [
     ],
     story: [
       {
-        heading: "95 tables, 0 documentation",
-        body: "Mon premier jour chez Abafim, on m'a mis devant un CRM PHP écrit entre 2001 et 2021 par des développeurs successifs qui ne se sont jamais parlé. Pas de Git. Pas de tests. On déployait en prod directement via FTP. Le genre d'environnement qui te forme vite ou qui te brise.",
+        heading: "Le piège parfait",
+        body: "Quand je suis arrivé chez Abafim, j’étais plutôt confiant. La stack semblait simple : PHP, MariaDB, JavaScript vanilla, beaucoup de procédural. Les premières tâches étaient accessibles et je pensais honnêtement que ça allait être tranquille. Puis les responsabilités ont commencé à grandir. Plus je touchais au cœur du CRM, plus je découvrais l’ampleur réelle du système et de sa dette technique.",
       },
       {
-        heading: "4 ans de chantiers",
-        body: "Migration PHP 7 vers 8, refonte de l'encodage UTF-8 sur 10 Go de données, signature électronique intégrée from scratch (avant que ce soit standard), quelques microservices Python et Node.js pour des traitements asynchrones, et en bout de course : la migration de 22 000 biens immobiliers vers l'API Apimo. À chaque fois, sans filet.",
+        heading: "20 ans de bricolage accumulé",
+        body: "Le CRM avait été construit et modifié pendant près de 20 ans sans vraie refonte globale. Pas de Git. Pas d’environnement local fonctionnel. Pas de tests. Les modifications se faisaient directement en FTP sur la production, parfois en pleine journée. Le système gérait absolument tout : génération de PDF, statistiques commerciales, espaces clients, passerelles d’annonces immobilières, traductions, emails automatiques, gestion des commissions, blogs dynamiques… avec des milliers de lignes de code dupliquées et des variables parfois nommées avec une seule lettre.",
+      },
+      {
+        heading: "La dette technique invisible",
+        body: "Le plus difficile n’était pas de développer des fonctionnalités. C’était de comprendre les conséquences invisibles de chaque modification. Une simple feature pouvait casser une autre partie du CRM plusieurs semaines plus tard. Pendant longtemps, ça m’a fait perdre confiance en moi. Je passais des nuits et des week-ends à corriger des bugs en production avant de réaliser que le problème principal n’était pas forcément mon code, mais l’état global du système.",
+      },
+      {
+        heading: "Les problèmes absurdes deviennent normaux",
+        body: "À certains moments, on devait gérer des situations complètement irréelles. Par exemple, une migration des emails professionnels a provoqué des mois de dysfonctionnements pour plus de 100 agents immobiliers internationaux, simplement parce que l’infrastructure mail historique reposait sur un bricolage devenu incompatible avec Gmail. Une autre fois, un ancien système de duplication de biens supprimait aléatoirement les photos des annonces lors des renouvellements de mandats. J’ai fini par réécrire toute la logique avec un système de file d’attente et de batchs pour stabiliser le processus.",
+      },
+      {
+        heading: "Les projets qui m'ont fait progresser",
+        body: "Malgré le chaos, certains projets ont été extrêmement formateurs. J’ai développé une solution de signature électronique interne inspirée de Yousign avec React, TypeScript et une API REST PHP — une énorme bouffée d’air frais dans un environnement très legacy. J’ai aussi conçu un chatbot multilingue temps réel avant l’arrivée massive des LLMs, entièrement basé sur des systèmes de détection de mots-clés et du JavaScript temps réel fait maison.",
+      },
+      {
+        heading: "Ce que cette expérience m’a appris",
+        body: "Abafim m’a appris que le développement ne consiste pas seulement à écrire du code. Chaque bug peut avoir un impact direct sur le business, l’image d’une entreprise ou le travail quotidien de dizaines de personnes. Cette expérience m’a aussi appris à ralentir avant de coder : comprendre une architecture, analyser les dépendances, mesurer les conséquences réelles d’un changement et traiter la dette technique comme un vrai sujet business — pas seulement technique.",
+      },
+      {
+        heading: "Avec le recul",
+        body: "Avec le recul, je suis reconnaissant d’avoir commencé là-bas. C’était parfois épuisant, souvent chaotique, mais incroyablement formateur. Survivre à ce genre d’environnement donne une perspective très différente sur le développement moderne et les outils actuels.",
       },
     ],
     problem:
-      "CRM PHP vieux de 20 ans, 95 tables SQL, 10 Go de données, aucune documentation, aucun test.",
+      "Maintenir et faire évoluer un CRM immobilier critique construit sur plus de 20 ans de dette technique : aucune documentation, aucun Git, déploiements FTP en production et architecture devenue extrêmement fragile.",
     solution:
-      "Migration PHP 7→8, UTF-8, signature électronique from scratch, microservices Python/Node.js, migration 22 000 biens vers Apimo.",
+      "Stabilisation progressive du système via des migrations critiques, refontes ciblées, APIs REST modernes, micro-services, systèmes de batchs et améliorations d’architecture sans interrompre l’activité de l’entreprise.",
     result:
-      "Système stabilisé et modernisé sur 4 ans, migration réussie vers Apimo.",
+      "4 ans de maintenance et d’évolution sur un CRM utilisé quotidiennement par plus de 100 agents immobiliers internationaux. Une expérience extrêmement formatrice sur la dette technique, les systèmes legacy et les enjeux business réels du développement.",
   },
   {
     id: "ecrabe",
-    title: "ECRABE",
-    desc: "Plateforme de gestion de formations compatible Qualiopi — sessions, formateurs, stagiaires, suivi de conformité. Projet Bac+5 en équipe.",
+    title: "EQRABE",
+    desc: "Plateforme de gestion de formations née d’une frustration très simple : voir de bons formateurs freinés par des plateformes médiocres. Mon premier vrai projet d’équipe moderne avec Next.js et GraphQL.",
     stack: ["NEXT.JS", "GRAPHQL", "APOLLO", "Tailwind", "ShadcnUI"],
     thumbnail: "/images/ecrabe/1.png",
     media: [
       {
         type: "image",
         src: "/images/ecrabe/1.png",
-        alt: "ecrabe - landing page",
+        alt: "EQRABE - landing page",
       },
       {
         type: "image",
         src: "/images/ecrabe/2.png",
-        alt: "ecrabe - dashboard",
+        alt: "EQRABE - dashboard",
       },
       {
         type: "image",
         src: "/images/ecrabe/3.png",
-        alt: "ecrabe - créer une formation",
+        alt: "EQRABE - créer une formation",
       },
       {
         type: "image",
         src: "/images/ecrabe/4.png",
-        alt: "ecrabe - page d'une formation publié",
+        alt: "EQRABE - page d'une formation publié",
       },
       {
         type: "image",
         src: "/images/ecrabe/5.png",
-        alt: "ecrabe - page pour créer une leçon - take 1",
+        alt: "EQRABE - page pour créer une leçon - take 1",
       },
       {
         type: "image",
         src: "/images/ecrabe/6.png",
-        alt: "ecrabe - page pour créer une leçon - take 2",
+        alt: "EQRABE - page pour créer une leçon - take 2",
       },
       {
         type: "image",
         src: "/images/ecrabe/7.png",
-        alt: "ecrabe - page leçons publié (vue de l'étudiant)",
+        alt: "EQRABE - page leçons publié (vue de l'étudiant)",
       },
       {
         type: "image",
         src: "/images/ecrabe/8.png",
-        alt: "ecrabe - Client Appolo graphql (générer et tester les query et mutations)",
+        alt: "EQRABE - Client Appolo graphql (générer et tester les query et mutations)",
       },
     ],
     story: [
       {
-        heading: "Projet de fin d'études, niveau prod",
-        body: "Dans le cadre du Mastère Isitech, on a construit en équipe une plateforme de gestion de formations certifiées Qualiopi. L'idée : permettre aux organismes de formation de suivre leurs sessions, leurs formateurs et leurs stagiaires avec un tableau de bord de conformité. Stack : Next.js, GraphQL, Apollo Client. Architecture pensée pour scale, même si on était cinq en cours.",
+        heading: "L’idée de départ",
+        body: "À l’époque, je consommais beaucoup de contenus de formateurs et de créateurs en ligne, notamment dans le développement personnel. Je voyais souvent des plateformes avec un excellent contenu… mais une expérience utilisateur catastrophique : bugs, lenteurs, mauvais design, parcours compliqués. En tant que développeur, ça me frustrait énormément. Je trouvais dommage que des créateurs compétents soient limités par leurs outils plutôt que mis en valeur par eux.",
+      },
+      {
+        heading: "Créer une plateforme qui ne freine pas ses utilisateurs",
+        body: "L’idée d’EQRABE est née de là : concevoir une plateforme capable d’aider des formateurs à vendre leurs contenus sans avoir besoin de comprendre le développement ou de gérer une usine à gaz technique. L’objectif était de créer quelque chose de propre, moderne et suffisamment flexible pour gérer aussi bien le contenu que l’expérience utilisateur.",
+      },
+      {
+        heading: "Le virage Qualiopi",
+        body: "Au départ, le projet ressemblait surtout à une plateforme e-learning moderne. Puis nos professeurs nous ont poussés à intégrer la problématique Qualiopi pour donner une vraie dimension professionnelle et réglementaire au projet. Ça a complètement changé l’approche. Il fallait maintenant comprendre les contraintes des organismes de formation, les audits, la conformité et toute la logique administrative derrière les formations certifiées.",
+      },
+      {
+        heading: "Mon premier vrai projet d’équipe moderne",
+        body: "On était seulement deux dans le groupe, ce qui nous a obligés à être très autonomes. Je m’occupais principalement du produit, du frontend, de l’analyse concurrentielle et de l’intégration GraphQL côté client. Mon binôme gérait le backend, la base de données et certaines fonctionnalités avancées comme l’upload et les outils IA.",
+      },
+      {
+        heading: "Découvrir une autre manière de développer",
+        body: "Ce projet a été une énorme bouffée d’air frais après mes expériences très legacy. J’ai découvert Next.js, GraphQL, Apollo Client, les pull requests, les branches Git, les reviews de code et plus globalement une manière beaucoup plus moderne de collaborer. Ça peut sembler banal aujourd’hui, mais pour moi c’était une vraie découverte à l’époque.",
+      },
+      {
+        heading: "Les erreurs qui font progresser",
+        body: "La partie la plus difficile a clairement été l’intégration des contraintes Qualiopi. On sous-estimait complètement la complexité du sujet et nos professeurs, qui avaient déjà vécu des audits réels, nous ont vite rappelé que le problème dépassait largement la technique. Avec le recul, c’est probablement ce qui a rendu le projet beaucoup plus intéressant et réaliste.",
+      },
+      {
+        heading: "Avec le recul",
+        body: "Aujourd’hui, je vois EQRABE comme une étape importante dans mon évolution. Ce projet m’a ouvert à des technologies modernes, au vrai travail d’équipe et surtout à la réflexion produit. D’une certaine manière, certaines idées explorées dans EQRABE ont aussi participé à la naissance de RESAAS quelques années plus tard.",
       },
     ],
     problem:
-      "Les organismes de formation géraient leurs sessions Qualiopi manuellement, sans outil de suivi de conformité dédié.",
+      "De nombreux formateurs et organismes disposaient de contenus de qualité mais étaient freinés par des plateformes peu modernes, difficiles à maintenir et mal adaptées aux contraintes Qualiopi.",
     solution:
-      "Plateforme complète : gestion des sessions, formateurs, stagiaires, et tableau de bord de conformité compatible Qualiopi.",
+      "Conception d’une plateforme moderne de gestion de formations avec Next.js, GraphQL et Apollo : gestion des contenus, suivi des formations et réflexion autour des contraintes Qualiopi et de l’expérience utilisateur.",
     result:
-      "Projet Bac+5 livré en équipe, architecture GraphQL + Next.js + Apollo Client.",
+      "Projet de Mastère réalisé en équipe ayant permis de découvrir le travail collaboratif moderne, GraphQL, les workflows Git et les enjeux produit autour de la formation en ligne.",
   },
   {
     id: "SRT-GEN",
