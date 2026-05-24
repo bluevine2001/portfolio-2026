@@ -212,7 +212,7 @@ export default function About() {
           >
             &ldquo;
             <br />
-            j&apos;écris du code qui marche du deuxième coup.
+            ça marchait en local ...
           </p>
           <p
             className="mono"
@@ -222,7 +222,7 @@ export default function About() {
               marginTop: 12,
             }}
           >
-            — moi, en train de mentir
+            — dernier message avant incident
           </p>
         </GlassCard>
       </div>

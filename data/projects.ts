@@ -151,7 +151,50 @@ export const projects: Project[] = [
     id: "ecrabe",
     title: "ECRABE",
     desc: "Plateforme de gestion de formations compatible Qualiopi — sessions, formateurs, stagiaires, suivi de conformité. Projet Bac+5 en équipe.",
-    stack: ["NEXT.JS", "GRAPHQL", "APOLLO"],
+    stack: ["NEXT.JS", "GRAPHQL", "APOLLO", "Tailwind", "ShadcnUI"],
+    thumbnail: "/images/ecrabe/1.png",
+    media: [
+      {
+        type: "image",
+        src: "/images/ecrabe/1.png",
+        alt: "ecrabe - landing page",
+      },
+      {
+        type: "image",
+        src: "/images/ecrabe/2.png",
+        alt: "ecrabe - dashboard",
+      },
+      {
+        type: "image",
+        src: "/images/ecrabe/3.png",
+        alt: "ecrabe - créer une formation",
+      },
+      {
+        type: "image",
+        src: "/images/ecrabe/4.png",
+        alt: "ecrabe - page d'une formation publié",
+      },
+      {
+        type: "image",
+        src: "/images/ecrabe/5.png",
+        alt: "ecrabe - page pour créer une leçon - take 1",
+      },
+      {
+        type: "image",
+        src: "/images/ecrabe/6.png",
+        alt: "ecrabe - page pour créer une leçon - take 2",
+      },
+      {
+        type: "image",
+        src: "/images/ecrabe/7.png",
+        alt: "ecrabe - page leçons publié (vue de l'étudiant)",
+      },
+      {
+        type: "image",
+        src: "/images/ecrabe/8.png",
+        alt: "ecrabe - Client Appolo graphql (générer et tester les query et mutations)",
+      },
+    ],
     story: [
       {
         heading: "Projet de fin d'études, niveau prod",

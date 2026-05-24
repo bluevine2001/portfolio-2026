@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
+import { useState } from "react";
+import { Project, projects } from "../data/projects";
+import ProjectModal from "./ProjectModal";
+import Btn from "./ui/Btn";
 import SectionTitle from "./ui/SectionTitle";
 import Tag from "./ui/Tag";
-import Btn from "./ui/Btn";
-import ProjectModal from "./ProjectModal";
-import { projects, Project } from "../data/projects";
 
 export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
@@ -71,7 +71,11 @@ export default function Projects() {
                   <img
                     src={featured.thumbnail}
                     alt={featured.title}
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
                   />
                 ) : (
                   <div className="asset-placeholder">{featured.title}</div>
@@ -95,12 +99,13 @@ export default function Projects() {
                   gap: 10,
                 }}
               >
-                {featured.tag && (
-                  <Tag variant="green">{featured.tag}</Tag>
-                )}
+                {featured.tag && <Tag variant="green">{featured.tag}</Tag>}
                 <h3
                   className="display"
-                  style={{ fontSize: "var(--fs-3xl)", color: "var(--color-ink)" }}
+                  style={{
+                    fontSize: "var(--fs-3xl)",
+                    color: "var(--color-ink)",
+                  }}
                 >
                   {featured.title}
                 </h3>
@@ -113,7 +118,14 @@ export default function Projects() {
                 >
                   {featured.desc}
                 </p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 4 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: 6,
+                    marginTop: 4,
+                  }}
+                >
                   {featured.stack.map((s) => (
                     <Tag key={s} variant="outline-green">
                       {s}
@@ -156,13 +168,18 @@ export default function Projects() {
                   <img
                     src={p.thumbnail}
                     alt={p.title}
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
                   />
                   <div
                     style={{
                       position: "absolute",
                       inset: 0,
-                      background: "linear-gradient(180deg, transparent 40%, rgba(10,10,10,.6))",
+                      background:
+                        "linear-gradient(180deg, transparent 40%, rgba(10,10,10,.6))",
                       pointerEvents: "none",
                     }}
                   />
@@ -204,8 +221,13 @@ export default function Projects() {
         </div>
 
         {/* CTA */}
-        <div style={{ marginTop: 40, display: "flex", justifyContent: "center" }}>
-          <Btn variant="ghost" href="#contact">
+        <div
+          style={{ marginTop: 40, display: "flex", justifyContent: "center" }}
+        >
+          <Btn
+            variant="ghost"
+            href="https://github.com/bluevine2001?tab=repositories"
+          >
             Voir tous les projets →
           </Btn>
         </div>

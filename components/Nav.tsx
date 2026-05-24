@@ -1,107 +1,172 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
 const links = [
-  { href: "#projects", label: "projets" },
-  { href: "#about", label: "à propos" },
-  { href: "#experience", label: "parcours" },
-  { href: "#contact", label: "contact" },
+  { href: "#projects", label: "Projets" },
+  { href: "#about", label: "À propos" },
+  { href: "#experience", label: "Parcours" },
+  { href: "#contact", label: "Contact" },
 ];
 
-export default function Nav() {
+const mobileOverlayStyle: CSSProperties = {
+  position: "fixed",
+  inset: 0,
+  zIndex: 240,
+  background: "var(--color-green)",
+};
+
+const mobileOverlayPanelStyle: CSSProperties = {
+  minHeight: "100dvh",
+  padding: "24px 22px 32px",
+};
+
+function Availability() {
   return (
-    <motion.nav
-      className="glass"
-      style={{
-        position: "fixed",
-        top: 16,
-        left: "50%",
-        transform: "translateX(-50%)",
-        zIndex: 100,
-        width: "calc(100% - 48px)",
-        maxWidth: 1240,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        padding: "12px 24px",
-        borderRadius: "var(--r-full)",
-      }}
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.16, 0.84, 0.32, 1] }}
-    >
-      {/* Logo */}
-      <a
-        href="#"
-        className="mono"
-        style={{ fontSize: "var(--fs-sm)", color: "var(--color-ink)" }}
-      >
-        BECHICHI ·{" "}
-        <span style={{ color: "var(--color-green)" }}>OUSSAMA</span>
+    <div className="nav-status">
+      <motion.span
+        className="nav-status-dot"
+        animate={{ opacity: [1, 0.4, 1] }}
+        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <span className="nav-status-text mono">DISPONIBLE · 2026</span>
+    </div>
+  );
+}
+
+function DesktopNavbar() {
+  return (
+    <div className="nav-desktop">
+      <a href="#" className="nav-brand mono">
+        BECHICHI · <span className="green">OUSSAMA</span>
       </a>
 
-      {/* Liens */}
-      <div
-        className="nav-links"
-        style={{
-          display: "flex",
-          gap: 32,
-          fontFamily: "var(--font-mono)",
-          fontSize: "var(--fs-xs)",
-          letterSpacing: "var(--tracking-eyebrow)",
-          textTransform: "uppercase",
-        }}
-      >
-        {links.map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            style={{
-              color: "var(--color-ink-mute)",
-              transition: "color var(--dur-base)",
-            }}
-            onMouseEnter={(e) =>
-              ((e.currentTarget as HTMLAnchorElement).style.color =
-                "var(--color-ink)")
-            }
-            onMouseLeave={(e) =>
-              ((e.currentTarget as HTMLAnchorElement).style.color =
-                "var(--color-ink-mute)")
-            }
-          >
-            {l.label}
+      <div className="nav-links">
+        {links.map((link) => (
+          <a key={link.href} href={link.href} className="nav-link mono">
+            {link.label}
           </a>
         ))}
       </div>
 
-      {/* Status */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 6,
-          fontFamily: "var(--font-mono)",
-          fontSize: "var(--fs-xs)",
-          letterSpacing: "var(--tracking-eyebrow)",
-          textTransform: "uppercase",
-          color: "var(--color-ink-mute)",
-        }}
-      >
-        <motion.span
-          style={{
-            display: "inline-block",
-            width: 6,
-            height: 6,
-            borderRadius: "50%",
-            background: "var(--color-green)",
-            boxShadow: "var(--glow-sm)",
-          }}
-          animate={{ opacity: [1, 0.4, 1] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <span className="nav-status-text">DISPONIBLE · 2026</span>
-      </div>
-    </motion.nav>
+      <Availability />
+    </div>
+  );
+}
+
+export default function Nav() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    const mediaQuery = window.matchMedia("(min-width: 769px)");
+    const onViewportChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    mediaQuery.addEventListener("change", onViewportChange);
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      mediaQuery.removeEventListener("change", onViewportChange);
+    };
+  }, []);
+
+    return (
+    <>
+      <nav className={`nav-root glass ${isOpen ? "nav-root-mobile-hidden" : ""}`}>
+        <DesktopNavbar />
+        <div className="nav-mobile">
+          <a href="#" className="nav-brand mono">
+            BECHICHI · <span className="green">OUSSAMA</span>
+          </a>
+
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsOpen((open) => !open)}
+          >
+            <span className={`nav-toggle-line ${isOpen ? "is-open" : ""}`} />
+            <span className={`nav-toggle-line ${isOpen ? "is-open" : ""}`} />
+            <span className={`nav-toggle-line ${isOpen ? "is-open" : ""}`} />
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className="mobile-nav-shell"
+            style={mobileOverlayStyle}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+          >
+            <motion.div
+              id="mobile-navigation"
+              className="mobile-nav-panel"
+              style={mobileOverlayPanelStyle}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="mobile-nav-header">
+                <button
+                  type="button"
+                  className="mobile-nav-close"
+                  aria-label="Fermer le menu"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <span className="mobile-nav-close-line mobile-nav-close-line-a" />
+                  <span className="mobile-nav-close-line mobile-nav-close-line-b" />
+                </button>
+              </div>
+
+              <div className="mobile-nav-links">
+                {links.map((link, index) => (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    className="mobile-nav-link"
+                    onClick={() => setIsOpen(false)}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      delay: 0.03 * index,
+                      duration: 0.2,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <span className="mobile-nav-link-label">{link.label}</span>
+                  </motion.a>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
